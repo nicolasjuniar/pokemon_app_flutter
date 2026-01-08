@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'pokemon_event.dart';
 import 'pokemon_state.dart';
-import '../data/pokemon_repository.dart';
-import '../data/models/pokemon.dart';
+import '../../data/pokemon_repository.dart';
+import '../../data/models/pokemon.dart';
 
 class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
   final PokemonRepository repository;
@@ -36,10 +36,12 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
       _hasReachedMax = result.isEmpty;
       _pokemon.addAll(result);
 
-      emit(PokemonLoaded(
-        pokemon: List.from(_pokemon),
-        hasReachedMax: _hasReachedMax,
-      ));
+      emit(
+        PokemonLoaded(
+          pokemon: List.from(_pokemon),
+          hasReachedMax: _hasReachedMax,
+        ),
+      );
     } catch (e) {
       emit(PokemonError(e.toString()));
     }

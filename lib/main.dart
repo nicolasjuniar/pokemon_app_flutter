@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'bloc/pokemon_bloc.dart';
-import 'data/pokemon_repository.dart';
-import 'ui/pokemon_page.dart';
+import 'bloc/auth/auth_bloc.dart';
+import 'data/auth_repository.dart';
+import 'ui/login_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,13 +13,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: RepositoryProvider(
-        create: (_) => PokemonRepository(),
-        child: BlocProvider(
-          create: (context) =>
-              PokemonBloc(context.read<PokemonRepository>()),
-          child: const PokemonPage(),
+    return RepositoryProvider(
+      create: (_) => AuthRepository(),
+      child: BlocProvider(
+        create: (context) => AuthBloc(context.read<AuthRepository>()),
+        child: const MaterialApp(
+          debugShowCheckedModeBanner: false,
+          home: LoginPage(),
         ),
       ),
     );

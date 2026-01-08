@@ -11,19 +11,13 @@ class PokemonRepository {
   }) async {
     final response = await _dio.get(
       _baseUrl,
-      queryParameters: {
-        'limit': limit,
-        'offset': offset,
-      },
+      queryParameters: {'limit': limit, 'offset': offset},
     );
 
     final List results = response.data['results'];
 
     return List.generate(results.length, (index) {
-      return Pokemon(
-        id: offset + index + 1,
-        name: results[index]['name'],
-      );
+      return Pokemon(id: offset + index + 1, name: results[index]['name']);
     });
   }
 }

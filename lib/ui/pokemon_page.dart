@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../bloc/pokemon_bloc.dart';
-import '../bloc/pokemon_event.dart';
-import '../bloc/pokemon_state.dart';
+import '../bloc/pokemon/pokemon_bloc.dart';
+import '../bloc/pokemon/pokemon_event.dart';
+import '../bloc/pokemon/pokemon_state.dart';
 import '../data/models/pokemon.dart';
 
 class PokemonPage extends StatefulWidget {
@@ -31,10 +31,7 @@ class _PokemonPageState extends State<PokemonPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Pokédex'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Pokédex'), centerTitle: true),
       body: BlocBuilder<PokemonBloc, PokemonState>(
         builder: (context, state) {
           if (state is PokemonLoading) {
@@ -56,9 +53,7 @@ class _PokemonPageState extends State<PokemonPage> {
                   : state.pokemon.length + 1,
               itemBuilder: (context, index) {
                 if (index >= state.pokemon.length) {
-                  return const Center(
-                    child: CircularProgressIndicator(),
-                  );
+                  return const Center(child: CircularProgressIndicator());
                 }
 
                 return _PokemonCard(pokemon: state.pokemon[index]);
@@ -89,18 +84,11 @@ class _PokemonCard extends StatelessWidget {
 
     return Card(
       elevation: 4,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Image.network(
-            spriteUrl,
-            height: 96,
-            width: 96,
-            fit: BoxFit.contain,
-          ),
+          Image.network(spriteUrl, height: 96, width: 96, fit: BoxFit.contain),
           const SizedBox(height: 12),
           Text(
             '#${pokemon.id.toString().padLeft(3, '0')}',
@@ -112,10 +100,7 @@ class _PokemonCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             pokemon.name.toUpperCase(),
-            style: const TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
           ),
         ],
       ),
